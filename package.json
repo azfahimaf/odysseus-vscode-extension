@@ -2,7 +2,7 @@
   "name": "odysseus-vscode-extension",
   "displayName": "OdysseusBD",
   "description": "Chat, agent, and computer-use workflows for a self-hosted OdysseusBD server, right inside VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "icon": "media/icon.png",
   "publisher": "azfahimaf",
   "private": true,
@@ -10,12 +10,12 @@
   "author": "azfahimaf",
   "repository": {
     "type": "git",
-    "url": "https://github.com/azfahimaf/odysseus-vscode-extension.git"
+    "url": "https://github.com/azfahimaf/odysseusbd-vscode-extension.git"
   },
   "bugs": {
-    "url": "https://github.com/azfahimaf/odysseus-vscode-extension/issues"
+    "url": "https://github.com/azfahimaf/odysseusbd-vscode-extension/issues"
   },
-  "homepage": "https://github.com/azfahimaf/odysseus-vscode-extension#readme",
+  "homepage": "https://github.com/azfahimaf/odysseusbd-vscode-extension#readme",
   "engines": {
     "vscode": "^1.94.0"
   },

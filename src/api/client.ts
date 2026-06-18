@@ -303,6 +303,51 @@ export async function storeServerConfig(
   await context.secrets.store(API_TOKEN_SECRET_KEY, token.trim());
 }
 
+export interface ExtensionTokenResult {
+  ok: boolean;
+  token?: string;
+  requires_totp?: boolean;
+  username?: string;
+}
+
+/**
+ * Exchange username + password (+ optional 2FA code) for a long-lived,
+ * owner-scoped API token via POST /api/auth/extension-token. Unauthenticated by
+ * design — this IS the sign-in. The returned token is then stored and used as
+ * the Bearer token for all subsequent requests, so the extension syncs with the
+ * user's own account (sessions, memory, history).
+ */
+export async function issueExtensionToken(
+  serverUrl: string,
+  username: string,
+  password: string,
+  totpCode?: string,
+): Promise<ExtensionTokenResult> {
+  const url = new URL("/api/auth/extension-token", normalizeServerUrl(serverUrl));
+  const payload: Record<string, unknown> = { username, password };
+  if (totpCode) {
+    payload.totp_code = totpCode;
+  }
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new OdysseusRequestError("network", `Could not reach ${url.origin}: ${detail}`);
+  }
+  if (response.status === 401) {
+    throw new OdysseusRequestError("auth", "Invalid username or password.");
+  }
+  if (!response.ok) {
+    throw await buildRequestError(response);
+  }
+  return (await response.json()) as ExtensionTokenResult;
+}
+
 export function normalizeServerUrl(value: string): string {
   const raw = value.trim() || DEFAULT_SERVER_URL;
   const url = new URL(raw);

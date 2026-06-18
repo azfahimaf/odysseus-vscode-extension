@@ -11,6 +11,7 @@ import {
   type OdysseusHistoryResponse,
   readServerConfig,
   storeServerConfig,
+  issueExtensionToken,
 } from "../api/client";
 import { consumeSseBuffer } from "../api/sse";
 import {
@@ -189,7 +190,59 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   }
 
   public async configure(): Promise<void> {
-    await this.postMessage({ type: "openConfig" });
+    // Username/password sign-in: the user enters their OdysseusBD account
+    // credentials, we exchange them for a long-lived owner-scoped token via
+    // /api/auth/extension-token, and store that token. No manual token needed;
+    // the extension then syncs with the user's own account.
+    const current = await readServerConfig(this.context);
+    const serverUrl = await vscode.window.showInputBox({
+      title: "OdysseusBD — Server URL",
+      value: current.serverUrl || DEFAULT_SERVER_URL,
+      prompt: "Team server URL, or http://127.0.0.1:7860 for the standalone app.",
+      ignoreFocusOut: true,
+    });
+    if (!serverUrl) {
+      return;
+    }
+    const username = await vscode.window.showInputBox({
+      title: "OdysseusBD — Sign in",
+      prompt: "Your OdysseusBD account username.",
+      ignoreFocusOut: true,
+    });
+    if (!username) {
+      return;
+    }
+    const password = await vscode.window.showInputBox({
+      title: "OdysseusBD — Sign in",
+      prompt: `Password for "${username}" — used once to sign in, not stored.`,
+      password: true,
+      ignoreFocusOut: true,
+    });
+    if (password === undefined) {
+      return;
+    }
+    try {
+      let result = await issueExtensionToken(serverUrl, username, password);
+      if (result.requires_totp) {
+        const code = await vscode.window.showInputBox({
+          title: "OdysseusBD — Two-factor code",
+          prompt: "Enter your 6-digit authenticator code.",
+          ignoreFocusOut: true,
+        });
+        if (!code) {
+          return;
+        }
+        result = await issueExtensionToken(serverUrl, username, password, code);
+      }
+      if (!result.ok || !result.token) {
+        throw new Error("Sign-in did not return a token.");
+      }
+      await this.saveConfig(serverUrl, result.token);
+      await this.notify("info", `Signed in to OdysseusBD as ${result.username ?? username}.`);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      await this.notify("error", `Sign-in failed: ${detail}`);
+    }
   }
 
   public async newChat(): Promise<void> {
@@ -462,6 +515,38 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       await this.stageSelectionPrompt();
     } else {
       await this.attachFolderContext();
+    }
+  }
+
+  /** Webview sign-in form: exchange username + password (+ 2FA) for an
+   * owner-scoped token, then store it via saveConfig. */
+  public async saveConfigFromCredentials(
+    serverUrl: string,
+    username: string,
+    password: string,
+    totp?: string,
+  ): Promise<void> {
+    if (!username || !password) {
+      await this.notify("error", "Enter your username and password.");
+      await this.postMessage({ type: "openConfig" });
+      return;
+    }
+    try {
+      const result = await issueExtensionToken(serverUrl, username, password, totp || undefined);
+      if (result.requires_totp) {
+        await this.notify("info", "This account uses 2FA — enter your 6-digit code and sign in again.");
+        await this.postMessage({ type: "openConfig" });
+        return;
+      }
+      if (!result.ok || !result.token) {
+        throw new Error("Sign-in did not return a token.");
+      }
+      await this.saveConfig(serverUrl, result.token);
+      await this.notify("info", `Signed in as ${result.username ?? username}.`);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      await this.notify("error", `Sign-in failed: ${detail}`);
+      await this.postMessage({ type: "openConfig" });
     }
   }
 
@@ -890,7 +975,12 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
         await this.configure();
         break;
       case "saveConfig":
-        await this.saveConfig(message.serverUrl, message.token);
+        await this.saveConfigFromCredentials(
+          message.serverUrl,
+          message.username,
+          message.password,
+          message.totp,
+        );
         break;
       case "newChat":
         await this.newChat();

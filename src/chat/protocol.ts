@@ -133,7 +133,7 @@ export type StreamUpdate =
 export type WebviewToHostMessage =
   | { type: "ready" }
   | { type: "configure" }
-  | { type: "saveConfig"; serverUrl: string; token: string }
+  | { type: "saveConfig"; serverUrl: string; username: string; password: string; totp?: string }
   | { type: "newChat" }
   | { type: "pickModel" }
   | { type: "pickSession" }

@@ -4,6 +4,18 @@ All notable changes to the OdysseusBD VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project aims to follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.3]
+
+### Added
+
+- **Username / password sign-in** — the Connection panel now signs in with your
+  OdysseusBD account (username + password, plus a 2FA code when enabled) instead
+  of a hand-made API token. It exchanges the credentials for a long-lived,
+  owner-scoped token via `POST /api/auth/extension-token`, so the extension syncs
+  with your own sessions, memory, and history. Works against the standalone app
+  (`http://127.0.0.1:7860`) and any team server. Requires an OdysseusBD server
+  with the `/api/auth/extension-token` endpoint.
+
 ## [0.1.0]
 
 ### Added

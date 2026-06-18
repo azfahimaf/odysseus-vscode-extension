@@ -64,7 +64,9 @@ const elements = {
   configOverlay: document.querySelector<HTMLElement>("#config-overlay"),
   configForm: document.querySelector<HTMLFormElement>("#config-form"),
   configServerUrl: document.querySelector<HTMLInputElement>("#config-server-url"),
-  configToken: document.querySelector<HTMLInputElement>("#config-token"),
+  configUsername: document.querySelector<HTMLInputElement>("#config-username"),
+  configPassword: document.querySelector<HTMLInputElement>("#config-password"),
+  configTotp: document.querySelector<HTMLInputElement>("#config-totp"),
   configSaveButton: document.querySelector<HTMLButtonElement>("#config-save-button"),
   configCancelButton: document.querySelector<HTMLButtonElement>("#config-cancel-button"),
   configStatus: document.querySelector<HTMLElement>("#config-status"),
@@ -276,8 +278,10 @@ function wireButtons(): void {
   elements.configForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     const serverUrl = elements.configServerUrl?.value.trim() ?? "";
-    const token = elements.configToken?.value ?? "";
-    post({ type: "saveConfig", serverUrl, token });
+    const username = elements.configUsername?.value.trim() ?? "";
+    const password = elements.configPassword?.value ?? "";
+    const totp = elements.configTotp?.value.trim() ?? "";
+    post({ type: "saveConfig", serverUrl, username, password, totp: totp || undefined });
     if (elements.configSaveButton) {
       elements.configSaveButton.disabled = true;
       elements.configSaveButton.textContent = "Saving…";
@@ -858,14 +862,9 @@ function syncConfigForm(state: SidebarState): void {
   if (elements.configServerUrl && (!elements.configServerUrl.value || !isConfigOpen)) {
     elements.configServerUrl.value = state.serverUrl;
   }
-  if (elements.configToken) {
-    elements.configToken.placeholder = state.hasToken
-      ? "Leave blank to keep the existing token"
-      : "ody_…";
-  }
   if (elements.configSaveButton) {
     elements.configSaveButton.disabled = false;
-    elements.configSaveButton.textContent = "Save & Validate";
+    elements.configSaveButton.textContent = "Sign in";
   }
 }
 
@@ -876,18 +875,21 @@ function openConfigForm(): void {
   if (sidebarState) {
     syncConfigForm(sidebarState);
   }
-  elements.configToken?.focus();
+  elements.configUsername?.focus();
 }
 
 function closeConfigForm(): void {
   isConfigOpen = false;
   elements.configOverlay?.setAttribute("hidden", "hidden");
-  if (elements.configToken) {
-    elements.configToken.value = "";
+  if (elements.configPassword) {
+    elements.configPassword.value = "";
+  }
+  if (elements.configTotp) {
+    elements.configTotp.value = "";
   }
   if (elements.configSaveButton) {
     elements.configSaveButton.disabled = false;
-    elements.configSaveButton.textContent = "Save & Validate";
+    elements.configSaveButton.textContent = "Sign in";
   }
 }
 

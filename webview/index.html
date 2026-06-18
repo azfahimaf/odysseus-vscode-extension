@@ -181,10 +181,18 @@
             <input id="config-server-url" type="url" placeholder="http://127.0.0.1:7860" />
           </label>
           <label class="config-field">
-            <span>API Token</span>
-            <input id="config-token" type="password" placeholder="ody_…" />
+            <span>Username</span>
+            <input id="config-username" type="text" placeholder="your account username" autocomplete="username" />
           </label>
-          <p class="status-copy" id="connection-detail">Validating token and capabilities.</p>
+          <label class="config-field">
+            <span>Password</span>
+            <input id="config-password" type="password" placeholder="your account password" autocomplete="current-password" />
+          </label>
+          <label class="config-field">
+            <span>2FA code <small style="opacity:0.6">(only if enabled)</small></span>
+            <input id="config-totp" type="text" placeholder="6-digit code" inputmode="numeric" autocomplete="one-time-code" />
+          </label>
+          <p class="status-copy" id="connection-detail">Sign in with your OdysseusBD account.</p>
           <div class="config-actions">
             <button type="button" class="ghost-button" id="config-cancel-button">Cancel</button>
             <button type="submit" id="config-save-button">Save &amp; Validate</button>
