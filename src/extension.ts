@@ -19,7 +19,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     );
   }
 
-  const outputChannel = vscode.window.createOutputChannel("Odysseus");
+  const outputChannel = vscode.window.createOutputChannel("OdysseusBD");
   const provider = new OdysseusSidebarProvider(context.extensionUri, context, outputChannel);
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10);
   statusBar.command = "odysseus.configure";
@@ -27,12 +27,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const syncStatusBar = async (): Promise<void> => {
     const state = await provider.getSidebarState();
-    statusBar.text = `${statusIcon(state.connectionStatus)} Odysseus ${state.connectionLabel}`;
+    statusBar.text = `${statusIcon(state.connectionStatus)} OdysseusBD ${state.connectionLabel}`;
     statusBar.tooltip = [
       `Server: ${state.serverUrl}`,
       `Status: ${state.connectionLabel}`,
       state.serverVersion ? `Version: ${state.serverVersion}` : "Version: unavailable",
-      state.connectionDetail ?? "Configure Odysseus server URL and API token.",
+      state.connectionDetail ?? "Configure OdysseusBD server URL and API token.",
     ].join("\n");
   };
 

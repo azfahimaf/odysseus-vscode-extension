@@ -1,6 +1,6 @@
-# Odysseus for VS Code
+# OdysseusBD for VS Code
 
-Chat, agent, and computer-use workflows for a **self-hosted [Odysseus](https://github.com/pewdiepie-archdaemon/odysseus)
+Chat, agent, and computer-use workflows for a **self-hosted [OdysseusBD](https://github.com/azfahimaf/OdysseusBD)
 server** — right inside your editor. The extension host does all HTTP and holds
 your API token; the webview never sees it.
 
@@ -27,22 +27,22 @@ your API token; the webview never sees it.
 
 ## Requirements
 
-- A running Odysseus server (default `http://127.0.0.1:7860`).
-- An Odysseus **API token**. For chat use the `chat` scope; for _Save to Brain_
-  add `memory:write` (create the token in Odysseus → Settings → API Tokens).
+- A running OdysseusBD server (default `http://127.0.0.1:7860`).
+- An OdysseusBD **API token**. For chat use the `chat` scope; for _Save to Brain_
+  add `memory:write` (create the token in OdysseusBD → Settings → API Tokens).
 
 ## Getting started
 
-1. Run **`Odysseus: Configure`** (or click the status-bar item).
+1. Run **`OdysseusBD: Configure`** (or click the status-bar item).
 2. Enter the server URL and paste your API token (stored in VS Code
    `SecretStorage`).
-3. Open the Odysseus view and start chatting.
+3. Open the OdysseusBD view and start chatting.
 
 ## Settings
 
 | Setting                       | Default                          | Description                                                      |
 | ----------------------------- | -------------------------------- | ---------------------------------------------------------------- |
-| `odysseus.serverUrl`          | `http://127.0.0.1:7860`          | Base URL of the Odysseus server.                                 |
+| `odysseus.serverUrl`          | `http://127.0.0.1:7860`          | Base URL of the OdysseusBD server.                                 |
 | `odysseus.defaultMode`        | `chat`                           | Default mode (`chat` or `agent`).                                |
 | `odysseus.memory.autoSave`    | `false`                          | Offer to save each exchange to the Brain (needs `memory:write`). |
 | `odysseus.computerUseViewUrl` | `http://127.0.0.1:8391/vnc.html` | Live noVNC view for the computer-use sandbox.                    |
@@ -78,4 +78,4 @@ npx @vscode/vsce package
 
 ## License
 
-AGPL-3.0-or-later — see the [repository](https://github.com/pewdiepie-archdaemon/odysseus).
+AGPL-3.0-or-later — see the [repository](https://github.com/azfahimaf/OdysseusBD).

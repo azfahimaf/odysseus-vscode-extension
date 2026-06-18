@@ -672,7 +672,7 @@ function renderState(state: SidebarState): void {
   }
   if (elements.connectionDetail) {
     elements.connectionDetail.textContent =
-      state.connectionDetail ?? "Configure Odysseus to continue.";
+      state.connectionDetail ?? "Configure OdysseusBD to continue.";
   }
 
   syncConfigForm(state);
@@ -723,7 +723,7 @@ function renderState(state: SidebarState): void {
   if (elements.saveBrainBtn) {
     elements.saveBrainBtn.classList.toggle("is-disabled", !state.memoryWritable);
     elements.saveBrainBtn.title = state.memoryWritable
-      ? "Save a memory to the Odysseus Brain"
+      ? "Save a memory to the OdysseusBD Brain"
       : "Needs an API token with the memory:write scope";
   }
   if (elements.brainHint) {
@@ -1409,7 +1409,7 @@ function labelForRole(role: TranscriptMessage["role"]): string {
     case "user":
       return "You";
     case "assistant":
-      return "Odysseus";
+      return "OdysseusBD";
     case "tool":
       return "Tool";
     default:
@@ -1690,7 +1690,7 @@ function buildCodeActions(
       post({
         type: "previewDiff",
         code,
-        label: message.detail ?? "Odysseus Suggestion",
+        label: message.detail ?? "OdysseusBD Suggestion",
       });
     });
 

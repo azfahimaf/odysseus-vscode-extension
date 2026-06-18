@@ -231,7 +231,7 @@ export class OdysseusApiClient {
 
   public async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (!this.config.token) {
-      throw new OdysseusRequestError("missing_token", "Odysseus API token is not configured.");
+      throw new OdysseusRequestError("missing_token", "OdysseusBD API token is not configured.");
     }
 
     const headers = new Headers(init.headers);
@@ -245,7 +245,7 @@ export class OdysseusApiClient {
 
   public async requestRaw(path: string, init: RequestInit = {}): Promise<Response> {
     if (!this.config.token) {
-      throw new OdysseusRequestError("missing_token", "Odysseus API token is not configured.");
+      throw new OdysseusRequestError("missing_token", "OdysseusBD API token is not configured.");
     }
 
     const headers = new Headers(init.headers);

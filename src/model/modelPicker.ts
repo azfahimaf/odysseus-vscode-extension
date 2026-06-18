@@ -15,7 +15,7 @@ export async function pickModel(
 ): Promise<SavedModelSelection | null> {
   const config = await readServerConfig(context);
   if (!config.token) {
-    void vscode.window.showWarningMessage("Configure an Odysseus API token first.");
+    void vscode.window.showWarningMessage("Configure an OdysseusBD API token first.");
     return null;
   }
 
@@ -26,13 +26,13 @@ export async function pickModel(
 
   if (!items.length) {
     void vscode.window.showWarningMessage(
-      "No Odysseus models are currently available for this token.",
+      "No OdysseusBD models are currently available for this token.",
     );
     return null;
   }
 
   const selected = await vscode.window.showQuickPick(items, {
-    title: "Pick an Odysseus model",
+    title: "Pick an OdysseusBD model",
     matchOnDescription: true,
     matchOnDetail: true,
   });
@@ -95,7 +95,7 @@ export async function reconcileSelectedModelScope(
 }
 
 // Same catalog as the native picker, shaped for the in-panel dropdown so the
-// model list renders inside the Odysseus webview instead of a VS Code quick pick.
+// model list renders inside the OdysseusBD webview instead of a VS Code quick pick.
 export async function fetchModelMenuGroups(
   context: vscode.ExtensionContext,
 ): Promise<ModelMenuGroup[]> {
@@ -290,7 +290,7 @@ function formatProviderLabel(endpoint: OdysseusModelCatalogItem): string {
   if (endpoint.endpoint_kind === "proxy") {
     return "Proxy Model";
   }
-  return "Odysseus Model";
+  return "OdysseusBD Model";
 }
 
 function formatSourceLabel(endpoint: OdysseusModelCatalogItem): string {

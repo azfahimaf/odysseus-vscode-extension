@@ -82,7 +82,7 @@ export async function previewCodeDiff(code: string, label: string): Promise<void
     content: nextContent,
     language: editor.document.languageId,
   });
-  const title = `${label || "Odysseus Suggestion"} ↔ ${editor.document.fileName.split("/").pop() || "Current File"}`;
+  const title = `${label || "OdysseusBD Suggestion"} ↔ ${editor.document.fileName.split("/").pop() || "Current File"}`;
   await vscode.commands.executeCommand("vscode.diff", editor.document.uri, modified.uri, title, {
     preview: true,
   });

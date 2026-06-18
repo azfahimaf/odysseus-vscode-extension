@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Odysseus VS Code extension are documented here.
+All notable changes to the OdysseusBD VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project aims to follow [Semantic Versioning](https://semver.org/).
 
@@ -15,7 +15,7 @@ project aims to follow [Semantic Versioning](https://semver.org/).
 - **Behavior menu** — Mode, agent approval, and per-model runtime options moved
   into a single dropdown on the composer bar (the gear menu stays focused on
   connection/model/session).
-- **Computer-use view** — `Odysseus: Open Computer-Use View` opens the sandbox's
+- **Computer-use view** — `OdysseusBD: Open Computer-Use View` opens the sandbox's
   live noVNC desktop (`odysseus.computerUseViewUrl`).
 - Tooling: ESLint (flat config) + Prettier, Vitest unit tests (SSE parsing, URL
   normalization), and `lint` / `format` / `test` / `check` scripts.

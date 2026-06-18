@@ -10,7 +10,7 @@ export async function pickSession(
 ): Promise<SavedSessionSelection | null> {
   const config = await readServerConfig(context);
   if (!config.token) {
-    void vscode.window.showWarningMessage("Configure an Odysseus API token first.");
+    void vscode.window.showWarningMessage("Configure an OdysseusBD API token first.");
     return null;
   }
 
@@ -18,7 +18,7 @@ export async function pickSession(
   const sessions = await client.getSessions();
 
   if (!sessions.length) {
-    void vscode.window.showInformationMessage("No Odysseus sessions are available yet.");
+    void vscode.window.showInformationMessage("No OdysseusBD sessions are available yet.");
     return null;
   }
 
@@ -34,7 +34,7 @@ export async function pickSession(
       } satisfies SavedSessionSelection,
     })),
     {
-      title: "Pick an Odysseus session",
+      title: "Pick an OdysseusBD session",
       matchOnDescription: true,
       matchOnDetail: true,
     },

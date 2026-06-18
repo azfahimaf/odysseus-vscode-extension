@@ -85,7 +85,7 @@ function capabilityMemoryWritable(result: ConnectionProbeResult): boolean {
   return Boolean(mem && mem.write && (mem.available ?? true));
 }
 
-// The token-usage dashboard is an admin-scoped modal inside the Odysseus web
+// The token-usage dashboard is an admin-scoped modal inside the OdysseusBD web
 // app (its /api/usage/* endpoints require_admin, so the chat-scoped extension
 // token can't render it in-process). We open the web app in the user's browser
 // — where their admin session lives — with a #usage fragment so the app can
@@ -133,7 +133,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   private connection: ConnectionSnapshot = {
     status: "not_configured",
     label: "Needs token",
-    detail: "Configure an Odysseus server URL and API token.",
+    detail: "Configure an OdysseusBD server URL and API token.",
     version: null,
   };
   private validationPromise: Promise<ConnectionSnapshot> | null = null;
@@ -152,7 +152,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     private readonly context: vscode.ExtensionContext,
     outputChannel?: vscode.OutputChannel,
   ) {
-    this.outputChannel = outputChannel ?? vscode.window.createOutputChannel("Odysseus");
+    this.outputChannel = outputChannel ?? vscode.window.createOutputChannel("OdysseusBD");
   }
 
   public async resolveWebviewView(view: vscode.WebviewView): Promise<void> {
@@ -210,7 +210,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   public async chooseModel(): Promise<void> {
     const connection = await this.validateConnection({ force: false });
     if (connection.status !== "connected") {
-      await this.notify("error", connection.detail ?? "Odysseus is not ready yet.");
+      await this.notify("error", connection.detail ?? "OdysseusBD is not ready yet.");
       return;
     }
     const selection = await pickModel(this.context);
@@ -221,12 +221,12 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   }
 
   // In-panel model dropdown: fetch the catalog and hand it to the webview so the
-  // list renders inside the Odysseus panel instead of a native VS Code quick pick.
+  // list renders inside the OdysseusBD panel instead of a native VS Code quick pick.
   public async openModelMenu(): Promise<void> {
     const connection = await this.validateConnection({ force: false });
     if (connection.status !== "connected") {
       await this.postMessage({ type: "modelCatalog", groups: [] });
-      await this.notify("error", connection.detail ?? "Odysseus is not ready yet.");
+      await this.notify("error", connection.detail ?? "OdysseusBD is not ready yet.");
       return;
     }
     try {
@@ -248,7 +248,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   public async chooseSession(): Promise<void> {
     const connection = await this.validateConnection({ force: false });
     if (connection.status !== "connected") {
-      await this.notify("error", connection.detail ?? "Odysseus is not ready yet.");
+      await this.notify("error", connection.detail ?? "OdysseusBD is not ready yet.");
       return;
     }
     const selection = await pickSession(this.context);
@@ -263,7 +263,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     const connection = await this.validateConnection({ force: false });
     if (connection.status !== "connected") {
       await this.postMessage({ type: "sessionCatalog", items: [] });
-      await this.notify("error", connection.detail ?? "Odysseus is not ready yet.");
+      await this.notify("error", connection.detail ?? "OdysseusBD is not ready yet.");
       return;
     }
     try {
@@ -335,13 +335,13 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       reconcileSelectedSessionScope(this.context),
     ]);
     if (clearedModel) {
-      this.outputChannel.appendLine("Cleared stale model selection after Odysseus server change.");
+      this.outputChannel.appendLine("Cleared stale model selection after OdysseusBD server change.");
     }
     if (clearedSession) {
       this.transcript = { ...EMPTY_TRANSCRIPT };
       await this.postTranscript();
       this.outputChannel.appendLine(
-        "Cleared stale session selection after Odysseus server change.",
+        "Cleared stale session selection after OdysseusBD server change.",
       );
     }
   }
@@ -451,7 +451,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
           detail: "Stage a folder tree and file previews.",
         },
       ],
-      { title: "Add context to Odysseus", ignoreFocusOut: true },
+      { title: "Add context to OdysseusBD", ignoreFocusOut: true },
     );
     if (!choice) {
       return;
@@ -476,7 +476,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     const config = await readServerConfig(this.context);
     const nextToken = token.trim() || config.token || "";
     if (!nextToken) {
-      throw new Error("An Odysseus API token is required.");
+      throw new Error("An OdysseusBD API token is required.");
     }
 
     await storeServerConfig(this.context, trimmedUrl, nextToken);
@@ -485,7 +485,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     await this.refresh({ validateConnection: false });
     if (connection.status === "connected") {
       await this.loadSelectedSessionHistory();
-      await this.notify("info", "Odysseus connection validated.");
+      await this.notify("info", "OdysseusBD connection validated.");
       return;
     }
     await this.notify(
@@ -505,7 +505,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
 
   public async attachFiles(): Promise<void> {
     const uris = await vscode.window.showOpenDialog({
-      title: "Attach Files to Odysseus",
+      title: "Attach Files to OdysseusBD",
       canSelectFiles: true,
       canSelectFolders: false,
       canSelectMany: true,
@@ -523,7 +523,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
 
   public async attachImages(): Promise<void> {
     const uris = await vscode.window.showOpenDialog({
-      title: "Attach Photos to Odysseus",
+      title: "Attach Photos to OdysseusBD",
       canSelectFiles: true,
       canSelectFolders: false,
       canSelectMany: true,
@@ -581,7 +581,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
         continue;
       }
       if (next.length >= 10) {
-        throw new Error("Odysseus currently supports up to 10 staged attachments per prompt.");
+        throw new Error("OdysseusBD currently supports up to 10 staged attachments per prompt.");
       }
       next.push(attachment);
     }
@@ -627,7 +627,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
         { label: "Write Tests", value: "Write focused tests for this selection." },
       ],
       {
-        title: "Ask Odysseus About Selection",
+        title: "Ask OdysseusBD About Selection",
         ignoreFocusOut: true,
       },
     );
@@ -677,7 +677,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
   public async saveToBrain(seedText?: string): Promise<void> {
     const config = await readServerConfig(this.context);
     if (!config.token) {
-      await this.notify("error", "Configure an Odysseus API token first.");
+      await this.notify("error", "Configure an OdysseusBD API token first.");
       return;
     }
     if (!this.memoryWritable) {
@@ -697,8 +697,8 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     }
 
     const entered = await vscode.window.showInputBox({
-      title: "Save to Odysseus Brain",
-      prompt: "What should Odysseus remember across chats?",
+      title: "Save to OdysseusBD Brain",
+      prompt: "What should OdysseusBD remember across chats?",
       value: seed.slice(0, 2000),
       ignoreFocusOut: true,
       validateInput: (value) =>
@@ -757,7 +757,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
         const duplicate = typeof result.message === "string" && /exist/i.test(result.message);
         await this.notify(
           "info",
-          duplicate ? "Already in your Brain." : "Saved to Odysseus Brain.",
+          duplicate ? "Already in your Brain." : "Saved to OdysseusBD Brain.",
         );
       }
       return true;
@@ -790,7 +790,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       return; // skip trivial prompts and sessions the user has muted
     }
     const choice = await vscode.window.showInformationMessage(
-      "Save this to Odysseus Brain?",
+      "Save this to OdysseusBD Brain?",
       "Save",
       "Edit…",
       "Not now",
@@ -821,7 +821,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       ? this.applyConnectionSnapshot({
           status: "not_configured",
           label: "Needs token",
-          detail: "Configure an Odysseus server URL and API token.",
+          detail: "Configure an OdysseusBD server URL and API token.",
           version: null,
         })
       : this.connection;
@@ -978,7 +978,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
         await this.notify("info", "Code inserted at the cursor.");
         break;
       case "previewDiff":
-        await previewCodeDiff(message.code, message.label ?? "Odysseus Suggestion");
+        await previewCodeDiff(message.code, message.label ?? "OdysseusBD Suggestion");
         await this.notify("info", "Diff preview opened.");
         break;
       default:
@@ -998,7 +998,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
 
     const connection = await this.validateConnection({ force: false });
     if (connection.status !== "connected") {
-      await this.notify("error", connection.detail ?? "Odysseus is not ready yet.");
+      await this.notify("error", connection.detail ?? "OdysseusBD is not ready yet.");
       return;
     }
 
@@ -1087,7 +1087,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       this.pendingAttachments = [];
       await this.refresh({ validateConnection: false });
       if (!response.body) {
-        throw new Error("Odysseus returned no response body.");
+        throw new Error("OdysseusBD returned no response body.");
       }
 
       const reader = response.body.getReader();
@@ -1322,7 +1322,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     // Modal so a high-stakes action (edit/write/bash/python/trade) can't slip
     // through unseen. Dismissing the dialog counts as Deny (no 30-min hang).
     const choice = await vscode.window.showWarningMessage(
-      `Odysseus agent wants to run a "${toolName}" action. Approve?`,
+      `OdysseusBD agent wants to run a "${toolName}" action. Approve?`,
       { modal: true, detail: command || undefined },
       "Approve",
       "Deny",
@@ -1354,7 +1354,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
 
   private async stopStreaming(): Promise<void> {
     if (!this.activeStream) {
-      await this.notify("info", "No active Odysseus stream.");
+      await this.notify("info", "No active OdysseusBD stream.");
       return;
     }
 
@@ -1373,7 +1373,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     }
 
     await this.refresh({ validateConnection: false });
-    await this.notify("info", "Stop signal sent to Odysseus.");
+    await this.notify("info", "Stop signal sent to OdysseusBD.");
   }
 
   private async ensureSessionForPrompt(
@@ -1705,7 +1705,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
       const snapshot = this.applyConnectionSnapshot({
         status: "not_configured",
         label: "Needs token",
-        detail: "Configure an Odysseus server URL and API token.",
+        detail: "Configure an OdysseusBD server URL and API token.",
         version: null,
       });
       await this.refresh({ validateConnection: false });
@@ -1715,7 +1715,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
     this.applyConnectionSnapshot({
       status: "checking",
       label: "Checking",
-      detail: "Validating token and capabilities with Odysseus.",
+      detail: "Validating token and capabilities with OdysseusBD.",
       version: this.connection.version,
     });
     await this.refresh({ validateConnection: false });
@@ -1760,14 +1760,14 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
           return {
             status: "not_configured",
             label: "Needs token",
-            detail: "Configure an Odysseus API token to continue.",
+            detail: "Configure an OdysseusBD API token to continue.",
             version: null,
           };
         case "auth":
           return {
             status: "auth_failed",
             label: "Auth failed",
-            detail: "Odysseus rejected the token. Reconfigure or mint a new one.",
+            detail: "OdysseusBD rejected the token. Reconfigure or mint a new one.",
             version: this.connection.version,
           };
         case "network":
@@ -1781,7 +1781,7 @@ export class OdysseusSidebarProvider implements vscode.WebviewViewProvider {
           return {
             status: "server_error",
             label: "Backend error",
-            detail: "Odysseus responded with a server error. Check the backend logs.",
+            detail: "OdysseusBD responded with a server error. Check the backend logs.",
             version: this.connection.version,
           };
         default:
@@ -2034,7 +2034,7 @@ function buildWorkspaceWarning(serverUrl: string, mode: OdysseusMode): string | 
     return null;
   }
   if (!local) {
-    return "Agent tools run on the Odysseus server. If that server is remote, its filesystem may not match this VS Code workspace.";
+    return "Agent tools run on the OdysseusBD server. If that server is remote, its filesystem may not match this VS Code workspace.";
   }
   if (!vscode.workspace.workspaceFolders?.[0]) {
     return "Open a folder in VS Code so the agent edits your project. Without one, it falls back to the server's default workspace.";

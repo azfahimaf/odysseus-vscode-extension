@@ -1,7 +1,7 @@
 {
   "name": "odysseus-vscode-extension",
-  "displayName": "Odysseus",
-  "description": "Chat, agent, and computer-use workflows for a self-hosted Odysseus server — right inside VS Code.",
+  "displayName": "OdysseusBD",
+  "description": "Chat, agent, and computer-use workflows for a self-hosted OdysseusBD server, right inside VS Code.",
   "version": "0.1.0",
   "icon": "media/icon.png",
   "publisher": "azfahimaf",
@@ -61,7 +61,7 @@
       "activitybar": [
         {
           "id": "odysseus",
-          "title": "Odysseus",
+          "title": "OdysseusBD",
           "icon": "media/icon.svg",
           "when": "odysseus:doesNotSupportSecondarySidebar"
         }
@@ -69,7 +69,7 @@
       "secondarySidebar": [
         {
           "id": "odysseus-secondary",
-          "title": "Odysseus",
+          "title": "OdysseusBD",
           "icon": "media/icon.svg",
           "when": "!odysseus:doesNotSupportSecondarySidebar"
         }
@@ -96,52 +96,52 @@
     "commands": [
       {
         "command": "odysseus.configure",
-        "title": "Odysseus: Configure"
+        "title": "OdysseusBD: Configure"
       },
       {
         "command": "odysseus.newChat",
-        "title": "Odysseus: New Chat"
+        "title": "OdysseusBD: New Chat"
       },
       {
         "command": "odysseus.pickModel",
-        "title": "Odysseus: Pick Model"
+        "title": "OdysseusBD: Pick Model"
       },
       {
         "command": "odysseus.pickSession",
-        "title": "Odysseus: Pick Session"
+        "title": "OdysseusBD: Pick Session"
       },
       {
         "command": "odysseus.attachFile",
-        "title": "Odysseus: Attach File"
+        "title": "OdysseusBD: Attach File"
       },
       {
         "command": "odysseus.attachImage",
-        "title": "Odysseus: Attach Image"
+        "title": "OdysseusBD: Attach Image"
       },
       {
         "command": "odysseus.attachFolder",
-        "title": "Odysseus: Attach Folder Snapshot"
+        "title": "OdysseusBD: Attach Folder Snapshot"
       },
       {
         "command": "odysseus.askSelection",
-        "title": "Odysseus: Ask About Selection"
+        "title": "OdysseusBD: Ask About Selection"
       },
       {
         "command": "odysseus.addCurrentFile",
-        "title": "Odysseus: Add Current File"
+        "title": "OdysseusBD: Add Current File"
       },
       {
         "command": "odysseus.stop",
-        "title": "Odysseus: Stop"
+        "title": "OdysseusBD: Stop"
       },
       {
         "command": "odysseus.saveToBrain",
-        "title": "Odysseus: Save to Brain",
+        "title": "OdysseusBD: Save to Brain",
         "icon": "$(save)"
       },
       {
         "command": "odysseus.openComputerView",
-        "title": "Odysseus: Open Computer-Use View",
+        "title": "OdysseusBD: Open Computer-Use View",
         "icon": "$(device-desktop)"
       }
     ],
@@ -160,7 +160,7 @@
       ]
     },
     "configuration": {
-      "title": "Odysseus",
+      "title": "OdysseusBD",
       "properties": {
         "odysseus.serverUrl": {
           "type": "string",
